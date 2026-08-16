@@ -224,9 +224,8 @@ I do this if a person who shares the droplet, does not properly clean up the app
 
 ### DigitalOcean Prep
 
-I will prepare the Droplet. I will use the following user:
+I will prepare the Droplet. I make and use the following user:
 - su - reviewer
-- 
 
 ### Prepare the environment
 
@@ -235,14 +234,15 @@ I will provide this in the discussion.
 
 #### Step 1. Start up 3 terminals
 
-In all three terminals, use the same username and IP address to ssh into DigitalOcean. Type `yes` for the fingerprint.
+In all three terminals, use the same username and IP address to ssh into DigitalOcean. Type `yes` for the fingerprint. 
+DigitalOcean is currently turned off. To currently run this, see **Ubuntu 22.04 lab** below.
 
-> App 1: For **🟦 Reviewers 1 - 6**
+> App 1: For 🟦 Reviewers 1, 3, 5 (currently turned off)
 ```bash
 ssh reviewer@165.227.28.254
 ```
 
-> App 2: For 🟩 Reviewers 2, 4, 6 (currently turned off - use App 1)
+> App 2: For 🟩 Reviewers 2, 4, 6 (currently turned off)
 ```bash
 ssh reviewer@167.172.201.28
 ```
