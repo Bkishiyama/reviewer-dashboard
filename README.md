@@ -20,14 +20,10 @@ Watch my videos:
 > 🎥 [Tool 4: Human in the Loop](https://youtu.be/udYMWUjQA60)
 > 
 > 📚 with [DigitalOcean Copy & Paste Commands](#digitalOcean-droplet)
-> 
-> [Tool 4 Commands on Word](https://1drv.ms/w/c/0b9ef4570f82165e/IQCY3Pss6RW8Q51Qk0mn2trNARZjd0jVi45gy6y7p6ozHQQ?e=q42xyn)
 
 > 🎥 [IoTGoat/Kali Demo](https://youtu.be/LPw4Lq-H9So)
 
 > 🎥 [Visual Studio Code Setup](https://youtu.be/MVw3uOJcdss)
-> 
-> I use Visual Studio Code for my dashboard. I attach GitHub Codespaces, and add-ins as shown in the video, which includes CoPilot AI usage.
 
 > Note: Tools 1 and 2, built in Ubuntu 20.04, have not been tested. I added Tool 3 as part of Ubuntu 22.04 for DigitalOcean along with all requirements.
 > When installing, some 20.04 library errors result. So, I installed different library versions to account for the Ubuntu 22.04 installation.
