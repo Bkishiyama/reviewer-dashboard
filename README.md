@@ -274,7 +274,7 @@ curl -s http://localhost:5000/api/health
 #### Step 5. Open the Dashboard in your browser
 
 Open Chrome, Edge, or your choice of browser and enter the Url:
-> **🟦 For Reviewers**
+> 🟦 For Reviewers 1, 3, 5 (currently turned off)
 
 ```url
 http://165.227.28.254:5000
