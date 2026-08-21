@@ -301,9 +301,9 @@ async function fetchHealth() {
     if (!r.ok) throw new Error();
     const d = await r.json();
 
-    $('server-status-dot').className   = 'dot dot-green';
+    $('server-status-dot').className = 'dot dot-green';
     $('server-status-text').textContent = 'connected';
-    $('uptime-val').textContent          = fmtUptime(d.uptime_s);
+    $('uptime-val').textContent = fmtUptime(d.uptime_s);
 
     const ls = d.last_scan
       ? fmtAge(d.last_scan)
@@ -311,8 +311,8 @@ async function fetchHealth() {
     $('last-scan-val').textContent = ls;
 
   } catch {
-    $('server-status-dot').className    = 'dot dot-red';
-    $('server-status-text').textContent  = 'offline';
+    $('server-status-dot').className = 'dot dot-red';
+    $('server-status-text').textContent = 'offline';
   }
 }
 
@@ -345,7 +345,7 @@ function filteredAlerts() {
 
 function renderAlertList() {
   const list = filteredAlerts();
-  const el   = $('alert-list');
+  const el = $('alert-list');
 
   // Update tab counts
   const pendingCount = allAlerts.filter(a => a.decision === 'pending').length;
@@ -365,10 +365,10 @@ function renderAlertList() {
   }
 
   el.innerHTML = list.map(a => {
-    const pattern  = extractPattern(a.explanation || '');
+    const pattern = extractPattern(a.explanation || '');
     const isActive = a.alert_id === currentAlertId ? ' active' : '';
-    const decPill  = `<span class="decision-pill pill-${a.decision}">${a.decision}</span>`;
-    const confC    = confColor(a.confidence_pct);
+    const decPill = `<span class="decision-pill pill-${a.decision}">${a.decision}</span>`;
+    const confC = confColor(a.confidence_pct);
 
     return `<div class="alert-row${isActive}" onclick="selectAlert('${a.alert_id}')">
       <div class="sev-bar ${sevClass(a.severity)}"></div>
@@ -444,7 +444,7 @@ function renderDetail(a) {
   $('d-pattern').textContent = pattern;
 
   const ring = $('d-conf-ring');
-  const c    = confColor(a.confidence_pct);
+  const c = confColor(a.confidence_pct);
   ring.style.borderColor = c;
   $('d-conf-num').style.color = c;
   $('d-conf-num').textContent = a.confidence_pct.toFixed(0) + '%';
@@ -466,10 +466,10 @@ function renderDetail(a) {
   if (a.top_deviations && a.top_deviations.length > 0) {
     const maxZ = Math.max(...a.top_deviations.map(d => Math.abs(d.z_score)), 1);
     devsBody.innerHTML = a.top_deviations.map(d => {
-      const pct   = Math.min(100, (Math.abs(d.z_score) / maxZ) * 100);
+      const pct = Math.min(100, (Math.abs(d.z_score) / maxZ) * 100);
       const color = Math.abs(d.z_score) >= 3 ? 'var(--high)' :
                     Math.abs(d.z_score) >= 2 ? 'var(--med)'  : 'var(--low)';
-      const mult  = d.multiplier >= 2 ? ` · ${d.multiplier.toFixed(1)}× baseline` : '';
+      const mult = d.multiplier >= 2 ? ` · ${d.multiplier.toFixed(1)}× baseline` : '';
       return `<div class="dev-row">
         <div class="dev-label">
           <span>${esc(d.label)}</span>
@@ -493,7 +493,7 @@ function renderDetail(a) {
 
   // Recommendation — split on the three options
   const recEl = $('d-rec-options');
-  const rec   = a.recommendation || '';
+  const rec = a.recommendation || '';
   const lines = rec.split(/\n\n/).filter(Boolean);
   recEl.innerHTML = lines.map(line => {
     const cls = line.startsWith('⛔') ? 'opt-block' :
@@ -530,9 +530,9 @@ async function decide(decision) {
 
   try {
     const r = await fetch(`${API}/api/decide`, {
-      method:  'POST',
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify({ alert_id: currentAlertId, decision }),
+      body: JSON.stringify({ alert_id: currentAlertId, decision }),
     });
     const d = await r.json();
     if (!r.ok) {
