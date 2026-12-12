@@ -1,0 +1,3 @@
+[submodule "tools/tools/ARTEX"]
+	path = tools/tools/ARTEX
+	url = https://github.com/BaaRai/ARTEX.git
