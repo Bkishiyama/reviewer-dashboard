@@ -7,12 +7,12 @@ cli.py — SDN Federated Anomaly Detection Tool
 This is the main command-line interface for our Federated Learning 
 SDN Anomaly Detection project.
 
-Common commands:
-  python3 cli.py generate-data --out-dir data/ --n-clients 3
-  python3 cli.py train-local --data data/client1.csv --out models/client1.pkl
-  python3 cli.py federated-aggregate --models "models/client*.pkl" --out models/global.pkl
-  python3 cli.py detect --model models/global.pkl --data data/test.csv --top-n 10
-  python3 cli.py evaluate --model models/global.pkl --data data/test_labeled.csv --out results/
+Common commands that you can use:
+python3 cli.py generate-data --out-dir data/ --n-clients 3
+python3 cli.py train-local --data data/client1.csv --out models/client1.pkl
+python3 cli.py federated-aggregate --models "models/client*.pkl" --out models/global.pkl
+python3 cli.py detect --model models/global.pkl --data data/test.csv --top-n 10
+python3 cli.py evaluate --model models/global.pkl --data data/test_labeled.csv --out results/
 
 Run `python3 cli.py <command> --help` for more options on each command.
 """
@@ -182,7 +182,7 @@ def cmd_generate_data(args):
     )
     
     print(f"\n[!] Synthetic data generated in: {args.out_dir}")
-    print(f"    Created {args.n_clients} client datasets.")
+    print(f"Created {args.n_clients} client datasets.")
 
 
 
